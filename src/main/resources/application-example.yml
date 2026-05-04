@@ -1,0 +1,23 @@
+spring:
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+rabbitmq:
+  queue:
+    name:
+      gmgn-telegram: gmgn-telegram-queue
+      gmgn-scraper: gmgn-scraper-queue
+      sol: sol-queue
+      portfolio: portfolio-queue
+
+# Telegram client configuration
+# To use multiple accounts, list them with their api_id / api_hash / phone obtained from https://my.telegram.org/apps
+telegram:
+  accounts:
+    - id: 0
+      apiId: YOUR_TELEGRAM_API_ID
+      apiHash: "YOUR_TELEGRAM_API_HASH"
+      phoneNumber: "+1234567890"

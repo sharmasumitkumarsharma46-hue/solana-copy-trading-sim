@@ -1,0 +1,11 @@
+package com.starter.solana.service.dune.dto;
+
+public enum QueryState {
+    QUERY_STATE_PENDING,
+    QUERY_STATE_EXECUTING,
+    QUERY_STATE_FAILED,
+    QUERY_STATE_COMPLETED,
+    QUERY_STATE_CANCELLED,
+    QUERY_STATE_EXPIRED,
+    QUERY_STATE_COMPLETED_PARTIAL
+}

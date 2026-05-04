@@ -1,0 +1,67 @@
+# Build
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# IntelliJ IDEA
+.idea
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets (only example versions are tracked)
+src/main/resources/application.yml
+src/main/resources/application.properties
+!src/main/resources/application-example.yml
+!src/main/resources/application-example.properties
+
+# Telegram client state and credentials
+tdlib-session-*/
+src/main/resources/telegram*acc.txt
+src/main/resources/td_log/
+
+# Selenium driver binaries (downloaded at runtime, not vendored)
+src/main/resources/chromedriver-*/
+*.exe
+
+# Logs and runtime data
+*.log
+logs/
+*.db
+*.sqlite
+
+# Temp / scratch
+temp/
+tmp/
+trash/

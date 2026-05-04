@@ -1,0 +1,86 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.3.4'
+	id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.starter'
+version = '0.0.1-SNAPSHOT'
+description = 'Solana copy-trading research and back-testing simulator'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+	maven {
+		url "https://mvn.mchv.eu/repository/mchv/"
+	}
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+	implementation 'org.springframework.boot:spring-boot-starter-amqp'
+	implementation 'org.jsoup:jsoup:1.18.1'
+	implementation 'org.seleniumhq.selenium:selenium-java:4.26.0'
+	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0'
+
+	//exel files
+	implementation 'org.apache.poi:poi-ooxml:5.3.0'
+
+	//notion client
+	implementation("com.github.seratch:notion-sdk-jvm-okhttp4:1.11.1")
+
+	//retry
+	implementation 'org.springframework:spring-aspects:6.2.0'
+	implementation 'org.springframework.retry:spring-retry:2.0.10'
+
+	//http
+	implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+	implementation 'org.apache.httpcomponents.client5:httpclient5-fluent:5.4.1'
+
+	//telegram client
+	implementation (platform('it.tdlight:tdlight-java-bom:3.4.0+td.1.8.26'))
+	implementation group: 'it.tdlight', name: 'tdlight-java'
+//	implementation group: 'it.tdlight', name: 'tdlight-natives', classifier: 'linux_amd64_gnu_ssl3'
+	implementation group: 'it.tdlight', name: 'tdlight-natives', classifier: 'windows_amd64'
+
+	implementation 'com.google.guava:guava:33.4.0-jre'
+
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+	jvmArgs = ['-XX:+EnableDynamicAgentLoading']
+	filter {
+		excludeTestsMatching '*IntegrationTest'
+		excludeTestsMatching '*ApplicationTests'
+	}
+}
+
+tasks.register('integrationTest', Test) {
+	description = 'Runs integration tests (Testcontainers + Spring context).'
+	group = 'verification'
+	useJUnitPlatform()
+	jvmArgs = ['-XX:+EnableDynamicAgentLoading']
+	filter {
+		includeTestsMatching '*IntegrationTest'
+		includeTestsMatching '*ApplicationTests'
+	}
+	shouldRunAfter 'test'
+}
